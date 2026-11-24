@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Positive</title>
+<style>
+/* VOICE rupture assumée mais tenue : un dirigeant doit être bousculé et rassuré à la fois
+   IDEA un schéma de flux industriel : la technologie coule sans arrêt, des points de contrôle humains la canalisent
+   PICTURE des dizaines de flux qui foncent de gauche à droite (or) et se resserrent à chaque rendez-vous, tenus par des personnes (magenta)
+   COLOUR charte Digital Positive : marine #1F2736 (Pantone 7547), magenta #C7266D (213) = l'humain, or #E5AB1A (130) = la technologie, dégradé magenta vers or
+   TYPE Helvetica / Arial (charte), titres en gras
+   LAYOUT bandeau nuit plein écran : titre large en haut, flux pleine largeur dessous ; téléphone : titre, flux, boutons */
+:root{color-scheme:light dark;--f:"Helvetica Neue",Helvetica,Arial,sans-serif;--bg:light-dark(#ffffff,#141a26);--ink:light-dark(#1F2736,#eceef3);--mute:light-dark(#545b6b,#a9afbd);--co:light-dark(#1F2736,#2c3650);--coink:light-dark(#1F2736,#dfe3ec);--zone:light-dark(#f3f4f7,#1b2231);--line:light-dark(#dcdfe6,#2e374a);--warm:light-dark(#C7266D,#f0679f);--gold:light-dark(#b8820a,#E5AB1A);--grad:linear-gradient(90deg,#C7266D,#E5AB1A);--night:#1F2736}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+[data-l=fr] [lang=en],[data-l=en] [lang=fr]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f);overflow-x:clip}
+h1,h2,h3{font-family:var(--f);font-weight:700;letter-spacing:-.02em;line-height:1.06;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.6vw,64px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 12px;max-width:66ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--night);color:#fff;padding-top:20px;padding-bottom:0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin-bottom:clamp(32px,5vw,64px)}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;margin-right:auto;font-size:15px}
+.brand img{height:52px;width:auto;display:block}
+.brand span{opacity:.75;padding-left:14px;border-left:1px solid rgba(255,255,255,.3)}
+nav a.l{text-decoration:none;font-size:15px;opacity:.85;padding:10px 0}
+nav a.l:hover{opacity:1;text-decoration:underline}
+.langs{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:6px;overflow:hidden}
+.langs button{font:600 14px var(--f);color:#fff;background:none;border:0;min-width:46px;min-height:38px;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:var(--night)}
+.langs button:focus-visible,.btn:focus-visible{outline:3px solid #E5AB1A;outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#f0679f,#E5AB1A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:17.5px;color:#d5d9e3;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;font-size:15.5px;text-decoration:none;border:1.5px solid currentColor;cursor:pointer;background:none;color:inherit;font-family:inherit}
+.btn.solid{background:#fff;color:var(--night);border-color:#fff}
+.btn.hot{background:#C7266D;color:#fff;border-color:#C7266D}
+.btn.hot:hover{background:#b01f5f}
+.fig{position:relative;height:clamp(300px,36vw,440px);margin-top:clamp(18px,3vw,36px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 14px var(--f);paint-order:stroke;stroke:var(--night);stroke-width:5px}
+.run{animation:run var(--d,4s) linear infinite}
+@keyframes run{to{stroke-dashoffset:-880}}
+.cap{font-size:15px;color:#b9bfcc;padding:14px 0 28px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+.cap b{color:#fff;font-weight:600}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px 56px;align-items:end;margin-bottom:34px}
+.head p{color:var(--mute);margin:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--line);font-size:16px}
+thead th{font-family:var(--f);font-size:18px;font-weight:600;border-bottom:2px solid var(--ink)}
+thead th.old{color:var(--mute)}
+thead th.new{color:var(--warm)}
+tbody th{font-weight:600;width:22%;font-size:15px;color:var(--mute)}
+td.old{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 45%,transparent)}
+td.new{font-weight:500;background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.zone{background:var(--zone)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.flowdia{display:grid;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px}
+.ex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ex div{background:var(--co);color:#fff;border-radius:6px;padding:10px 8px;text-align:center;font:600 15px var(--f)}
+.arrow{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;padding-left:12px}
+.arrow svg{flex:none}
+.arrow.dn{color:var(--coink)}
+.arrow.up{color:var(--warm)}
+.sys{border:1.5px dashed var(--mute);border-radius:6px;padding:12px;text-align:center;font-size:15px;color:var(--mute)}
+.team{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:6px 4px 0}
+.team svg{width:26px;height:30px}
+.qs{list-style:none;padding:0;margin:22px 0 0}
+.qs li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15.5px}
+.qs b{font-family:var(--f);color:var(--coink)}
+.evo{position:relative;height:clamp(220px,24vw,280px);margin:0 0 8px}
+.evo>svg{position:absolute;inset:0;width:100%;height:100%}
+.evo text{font:600 14px var(--f);paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.evocap{color:var(--mute);margin:0 0 22px}
+.card.wide{grid-column:1/-1;border-color:var(--warm);border-width:1.5px}
+.think{background:linear-gradient(115deg,#B0215F,#C7266D 45%,#c4552c);color:#fff}
+.think .head p{color:#fff}
+.think dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin:0}
+.think dl div{border-top:1px solid rgba(255,255,255,.4);padding-top:14px}
+.think dt{font:600 19px var(--f);margin-bottom:6px}
+.think dd{margin:0;color:#fff;font-size:15.5px}
+.tag{display:inline-block;background:#fff;color:#C7266D;font-weight:600;font-size:14px;border-radius:4px;padding:3px 10px;margin-bottom:16px}
+.levers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lever{border-top:3px solid;border-image:var(--grad) 1;padding-top:18px}
+.lever svg{width:40px;height:40px;margin-bottom:10px}
+.lever h3{margin-bottom:10px}
+.lever p{color:var(--mute);font-size:15.5px}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:8px;padding:26px 26px 20px;background:var(--bg)}
+.card h3{margin-bottom:12px}
+.card .t{font-size:14.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.who{border-top:3px solid;border-image:var(--grad) 1;padding-top:16px}
+.who h3{margin-bottom:10px}
+.human{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:20px 22px;border-left:3px solid var(--warm);background:var(--zone);border-radius:0 8px 8px 0}
+.human p{margin:0;max-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14.5px;background:var(--bg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.fact b{display:block;font-family:var(--f);font-size:21px;font-weight:600;color:var(--coink);margin-bottom:4px}
+.fact span{font-size:15px;color:var(--mute)}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.read a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:22px 24px}
+.read a:hover{border-color:var(--coink)}
+.read b{font-family:var(--f);font-size:20px;display:block;margin-bottom:6px}
+.read span{color:var(--mute);font-size:15.5px}
+.contact{background:var(--night);color:#fff}
+.contact p{color:#d5d9e3}
+.mail{font-family:var(--f);font-size:clamp(22px,3vw,32px);font-weight:600;overflow-wrap:anywhere;margin:18px 0 6px;display:block}
+.ok{font-size:14px;min-height:20px;color:#fff}
+footer{padding:26px max(5vw,16px);font-size:14px;background:#161c28;color:#a9afbd;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between;border-top:3px solid;border-image:var(--grad) 1}
+footer img{height:40px;width:auto;display:block}
+@media(max-width:900px){.hero,.head,.split{grid-template-columns:minmax(0,1fr)}.levers,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.grid4,.read{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}.brand span{display:none}.brand img{height:44px}.fig{height:340px}.ex div{font-size:13.5px;padding:8px 2px}th,td{padding:10px 8px;font-size:14.5px}tbody th{width:auto}.cmp thead{display:none}.cmp tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.cmp th,.cmp td{border:0;padding:4px 0}.cmp td.new{padding:6px 8px;border-radius:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.run{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="top band">
+  <div class="wrap">
+    <nav aria-label="Navigation">
+      <a class="brand" href="#"><img src="assets/logo-dark.png" alt="Digital Positive, Enterprise Agility" width="640" height="237"><span>Laurent Alt</span></a>
+      <a class="l" href="#change"><span lang="fr">Ce qui change</span><span lang="en">What changed</span></a>
+      <a class="l" href="#approche"><span lang="fr">Approche</span><span lang="en">Approach</span></a>
+      <a class="l" href="#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a>
+      <a class="l" href="#contact">Contact</a>
+      <div class="langs" role="group" aria-label="Langue / Language">
+        <button type="button" id="b-fr" aria-pressed="true">FR</button>
+        <button type="button" id="b-en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+    <div class="hero">
+      <h1 lang="fr">La technologie donne désormais le rythme. <em>L'humain doit être au centre, par conception.</em></h1>
+      <h1 lang="en">Technology now sets the pace. <em>People must be at the center, by design.</em></h1>
+      <div>
+        <p lang="fr">L'agile, dans sa forme Scrum, a été pensé pour un monde où les revues humaines donnaient le tempo. Avec l'IA, c'est la technologie qui bouge tout. J'aide les dirigeants à reconstruire leur organisation produit autour de ce qui ne s'automatise pas : les personnes, leurs limites et leurs valeurs.</p>
+        <p lang="en">Agile, in its Scrum form, was built for a world where human reviews set the tempo. With AI, technology moves everything. I help leaders rebuild their product organization around what cannot be automated: people, their limits and their values.</p>
+        <div class="cta">
+          <a class="btn hot" href="#contact"><span lang="fr">Me contacter</span><span lang="en">Get in touch</span></a>
+          <a class="btn" href="#lire"><span lang="fr">Me lire</span><span lang="en">Read my writing</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="fig"><svg id="flow" role="img" aria-label="Flux technologiques continus resserrés par trois points de contrôle et d'alignement tenus par des personnes"></svg></div>
+    <div class="cap">
+      <span lang="fr"><b>Le flux ne s'arrête plus.</b> Les nouveaux rendez-vous sont à la fois des points de contrôle et des points d'alignement, et ce sont des personnes qui les tiennent.</span>
+      <span lang="en"><b>The flow never stops.</b> The new meetings are both checkpoints and alignment points, and people are the ones who hold them.</span>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="change">
+  <div class="wrap">
+    <div class="head">
+      <h2 lang="fr">Le rythme ne vient plus des humains</h2>
+      <h2 lang="en">The pace no longer comes from people</h2>
+      <p lang="fr">Mon expérience vient de l'agile, appliqué jusque dans l'aéronautique et la pharma. C'est précisément pour cela que je peux dire ce qui ne tient plus : quand le développement change de nature, ses cérémonies ne suffisent plus. Ses valeurs, elles, comptent plus que jamais.</p>
+      <p lang="en">My experience comes from agile, applied all the way to aerospace and pharma. That is exactly why I can say what no longer holds: when software development changes its nature, the ceremonies stop being enough. The values matter more than ever.</p>
+    </div>
+    <div class="scroll">
+      <table class="cmp">
+        <thead><tr><th></th><th class="old"><span lang="fr">Hier : l'agile Scrum</span><span lang="en">Yesterday: Scrum agile</span></th><th class="new"><span lang="fr">Aujourd'hui</span><span lang="en">Today</span></th></tr></thead>
+        <tbody>
+          <tr><th><span lang="fr">Qui donne le rythme</span><span lang="en">What sets the pace</span></th><td class="old"><span lang="fr">Le sprint et ses revues humaines</span><span lang="en">The sprint and its human reviews</span></td><td class="new"><span lang="fr">La technologie, qui change en continu</span><span lang="en">Technology, changing continuously</span></td></tr>
+          <tr><th><span lang="fr">À quoi servent les réunions</span><span lang="en">What meetings are for</span></th><td class="old"><span lang="fr">Planifier et faire le point</span><span lang="en">Planning and status</span></td><td class="new"><span lang="fr">Contrôler et aligner, au bon moment</span><span lang="en">Checking and aligning, at the right moment</span></td></tr>
+          <tr><th><span lang="fr">La place de l'humain</span><span lang="en">Where people stand</span></th><td class="old"><span lang="fr">Implicite : les cérémonies la supposaient</span><span lang="en">Implicit: the ceremonies assumed it</span></td><td class="new"><span lang="fr">Intentionnelle : au centre, avec ses limites et ses valeurs</span><span lang="en">Intentional: at the center, with their limits and their values</span></td></tr>
+          <tr><th><span lang="fr">Le rôle de la méthode</span><span lang="en">The role of method</span></th><td class="old"><span lang="fr">Un cadre à appliquer</span><span lang="en">A framework to apply</span></td><td class="new"><span lang="fr">Un système à concevoir, qui évolue avec la technologie</span><span lang="en">A system to design, evolving with the technology</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="topdown">
+  <div class="wrap split">
+    <div>
+      <h2 lang="fr">Les problèmes descendent. Les solutions montent.</h2>
+      <h2 lang="en">Problems come from the top. Solutions come from the bottom.</h2>
+      <p lang="fr" style="margin-top:18px">Les problèmes se posent au comité exécutif : stratégie, coûts, certification, arrivée de l'IA. Les solutions naissent dans les équipes qui touchent la technologie tous les jours. Mon travail est de construire le circuit entre les deux, et de le faire tenir.</p>
+      <p lang="en" style="margin-top:18px">Problems surface in the executive committee: strategy, cost, certification, the arrival of AI. Solutions emerge in the teams that touch the technology every day. My job is to build the circuit between the two, and to make it last.</p>
+      <ul class="qs">
+        <li><b>CEO</b><span lang="fr">Comment l'organisation produit sert-elle la stratégie et la vitesse ?</span><span lang="en">How does the product organization serve strategy and speed?</span></li>
+        <li><b>CTO</b><span lang="fr">Comment l'ingénierie absorbe-t-elle des outils qui changent chaque trimestre ?</span><span lang="en">How does engineering absorb tools that change every quarter?</span></li>
+        <li><b>CFO</b><span lang="fr">Comment financer et piloter par produit plutôt que par projet ?</span><span lang="en">How do we fund and steer by product rather than by project?</span></li>
+        <li><b>CHRO</b><span lang="fr">Quels rôles, quels parcours, et comment garder l'engagement ?</span><span lang="en">Which roles, which career paths, and how do we keep people engaged?</span></li>
+      </ul>
+    </div>
+    <div class="flowdia" aria-hidden="true">
+      <div class="ex"><div>CEO</div><div>CTO</div><div>CFO</div><div>CHRO</div></div>
+      <div class="arrow dn"><svg width="22" height="46" viewBox="0 0 22 46"><path d="M11 2v38M3 32l8 10 8-10" fill="none" stroke="currentColor" stroke-width="3"/></svg><span lang="fr">Les problèmes</span><span lang="en">Problems</span></div>
+      <div class="sys"><span lang="fr">Le système : rendez-vous, rôles, cadence</span><span lang="en">The system: meetings, roles, cadence</span></div>
+      <div class="arrow up"><svg width="22" height="46" viewBox="0 0 22 46"><path d="M11 44V6M3 14l8-10 8 10" fill="none" stroke="currentColor" stroke-width="3"/></svg><span lang="fr">Les solutions</span><span lang="en">Solutions</span></div>
+      <div class="team" id="team"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="approche">
+  <div class="wrap">
+    <div class="head">
+      <h2 lang="fr">Du changement brutal à l'évolution maîtrisée</h2>
+      <h2 lang="en">From brutal change to controlled evolution</h2>
+      <p lang="fr">Je n'emmène pas une organisation d'un point A à un point B : quand la technologie bouge sans cesse, il n'y a plus de point B. Je l'aide à sortir des changements brutaux et successifs, qui épuisent les équipes, pour entrer dans une évolution maîtrisée, où elle s'ajuste en continu.</p>
+      <p lang="en">I don't take an organization from point A to point B: when technology never stops moving, there is no point B. I help it leave behind brutal, successive changes that wear teams out, and move into controlled evolution, where it adjusts continuously.</p>
+    </div>
+    <div class="evo"><svg id="evo" role="img" aria-label="À gauche, une courbe heurtée de transformations successives ; à droite, une courbe régulière d'évolution maîtrisée, jalonnée de points de contrôle"></svg></div>
+    <p class="evocap"><span lang="fr">Pour y parvenir, j'agis sur trois leviers.</span><span lang="en">To get there, I work on three levers.</span></p>
+    <div class="levers">
+      <div class="lever">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 12h12c4 0 4 8 6 8M2 28h12c4 0 4-8 6-8h18" fill="none" stroke="var(--coink)" stroke-width="2.4"/><circle cx="21" cy="20" r="6" fill="none" stroke="var(--warm)" stroke-width="2.4"/></svg>
+        <h3 lang="fr">Des rendez-vous qui contrôlent et alignent</h3><h3 lang="en">Meetings that check and align</h3>
+        <p lang="fr">Moins de cérémonies, mieux placées. Chacune contrôle (qualité, risques, certification) et aligne (sens, priorités), au moment où la technologie l'exige.</p>
+        <p lang="en">Fewer ceremonies, better placed. Each one checks (quality, risk, certification) and aligns (purpose, priorities), at the moment the technology requires it.</p>
+      </div>
+      <div class="lever">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="12" r="6" fill="var(--warm)"/><path d="M3 36c0-7 5-12 11-12s11 5 11 12" fill="var(--warm)"/><circle cx="29" cy="14" r="5" fill="none" stroke="var(--coink)" stroke-width="2.2"/><path d="M22 36c1-6 4-9 7-9s7 3 8 9" fill="none" stroke="var(--coink)" stroke-width="2.2"/></svg>
+        <h3 lang="fr">Des rôles redessinés avec ceux qui les tiennent</h3><h3 lang="en">Roles redesigned with the people who hold them</h3>
+        <p lang="fr">Quand l'IA déplace le travail, les rôles changent. Je les fais évoluer avec les personnes concernées, en tenant compte de leurs limites autant que de leurs forces.</p>
+        <p lang="en">When AI shifts the work, roles change. I evolve them with the people concerned, taking their limits into account as much as their strengths.</p>
+      </div>
+      <div class="lever">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 35h9v-8h9v-9h9V8h7" fill="none" stroke="var(--coink)" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 3l6 5-6 5" fill="none" stroke="var(--coink)" stroke-width="2.6"/></svg>
+        <h3 lang="fr">Un système qui suit la technologie</h3><h3 lang="en">A system that keeps up with technology</h3>
+        <p lang="fr">La cadence et les rôles se réajustent par petites touches à chaque saut technologique, au lieu d'attendre la prochaine grande transformation.</p>
+        <p lang="en">Cadence and roles readjust in small steps with each technology leap, instead of waiting for the next big transformation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="situations">
+  <div class="wrap">
+    <div class="head">
+      <h2 lang="fr">Les situations où l'on m'appelle</h2><h2 lang="en">When companies call me</h2>
+      <p lang="fr">Des entreprises qui ont déjà un produit, et pour qui la façon de s'organiser autour de lui est devenue le sujet principal.</p>
+      <p lang="en">Companies that already have a product, and for whom the way they organize around it has become the main issue.</p>
+    </div>
+    <div class="grid4">
+      <article class="card wide">
+        <h3 lang="fr">Sortir de la fatigue de transformation</h3><h3 lang="en">Overcoming transformation fatigue</h3>
+        <p lang="fr">Une réorganisation chasse l'autre, chaque nouvelle technologie arrive avec son programme, et les équipes n'y croient plus. Je remplace les transformations successives par une évolution continue et maîtrisée, que les personnes peuvent suivre et porter.</p>
+        <p lang="en">One reorganization follows another, every new technology arrives with its own program, and teams have stopped believing. I replace successive transformations with continuous, controlled evolution that people can follow and carry forward.</p>
+        <p class="t" lang="fr">Typiquement : quand l'annonce d'un nouveau programme suscite surtout de la lassitude.</p><p class="t" lang="en">Typically: when announcing a new program mostly triggers weariness.</p>
+      </article>
+      <article class="card">
+        <h3 lang="fr">Rendre l'organisation produit durablement performante</h3><h3 lang="en">Making the product organization perform, for the long run</h3>
+        <p lang="fr">Les équipes et les rituels agiles existent, mais les résultats plafonnent. Je remets en cohérence rendez-vous, rôles et décisions pour que la performance tienne dans la durée.</p>
+        <p lang="en">Teams and agile rituals are in place, yet results have plateaued. I bring meetings, roles and decisions back into line so performance holds over time.</p>
+        <p class="t" lang="fr">Typiquement : des équipes qui livrent, sans effet visible sur les résultats.</p><p class="t" lang="en">Typically: teams that deliver, with no visible effect on results.</p>
+      </article>
+      <article class="card">
+        <h3 lang="fr">S'organiser avant de scaler</h3><h3 lang="en">Getting organized before scaling</h3>
+        <p lang="fr">Ce qui marchait à 40 personnes casse à 200. Qui décide de quoi, à quel rythme, et comment les équipes restent alignées quand elles se multiplient.</p>
+        <p lang="en">What worked at 40 people breaks at 200. Who decides what, at what pace, and how teams stay aligned as they multiply.</p>
+        <p class="t" lang="fr">Typiquement : une scale-up qui vient de lever des fonds.</p><p class="t" lang="en">Typically: a scale-up that has just raised funds.</p>
+      </article>
+      <article class="card">
+        <h3 lang="fr">Accélérer la part numérique des produits physiques</h3><h3 lang="en">Accelerating the digital side of physical products</h3>
+        <p lang="fr">Dans l'aéronautique, la défense, le spatial ou la pharma, l'IA n'accélère pas tout : elle accélère ce qui est numérique. Le premier travail est de choisir où passer au numérique en priorité. Ensuite, l'ingénierie systèmes permet d'y combiner itérations rapides et exigences de certification élevées.</p>
+        <p lang="en">In aerospace, defense, space or pharma, AI does not speed up everything: it speeds up what is digital. The first job is to choose where to go digital first. Then systems engineering makes it possible to combine fast iteration with demanding certification requirements.</p>
+        <p class="t" lang="fr">Typiquement : un industriel qui veut savoir où l'IA lui fera vraiment gagner du temps.</p><p class="t" lang="en">Typically: a manufacturer that wants to know where AI will really save time.</p>
+      </article>
+      <article class="card">
+        <h3 lang="fr">Déployer l'IA sans perdre les personnes</h3><h3 lang="en">Deploying AI without losing people</h3>
+        <p lang="fr">L'IA générative change les métiers plus vite que les organisations ne savent les redessiner. Je fais en sorte que les rôles évoluent avec les personnes, et non contre elles, y compris dans des processus certifiés.</p>
+        <p lang="en">Generative AI changes jobs faster than organizations can redesign them. I make sure roles evolve with people, not against them, including in certified processes.</p>
+        <p class="t" lang="fr">Typiquement : l'IA générative entre dans les processus produit.</p><p class="t" lang="en">Typically: generative AI entering product processes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pour-qui">
+  <div class="wrap">
+    <div class="head">
+      <h2 lang="fr">Avec qui je travaille</h2><h2 lang="en">Who I work with</h2>
+      <p lang="fr">En direct ou aux côtés de cabinets de conseil, toujours au plus près des dirigeants et des équipes.</p>
+      <p lang="en">Directly or alongside consulting firms, always close to both leaders and teams.</p>
+    </div>
+    <div class="grid3">
+      <div class="who"><h3>Scale-ups</h3><p lang="fr">Défense, new space, deeptech, pharma : des entreprises qui ont un produit et doivent grandir sans perdre ce qui fait leur force.</p><p lang="en">Defense, new space, deep tech, pharma: companies with a product that must grow without losing what makes them strong.</p></div>
+      <div class="who"><h3 lang="fr">Grands groupes</h3><h3 lang="en">Large companies</h3><p lang="fr">Industriels et entreprises technologiques qui veulent adopter les pratiques produit des start-ups sans déstabiliser ce qui fonctionne.</p><p lang="en">Industrial and technology companies that want start-up product practices without destabilizing what already works.</p></div>
+      <div class="who"><h3 lang="fr">Produits certifiés et IA</h3><h3 lang="en">Certified products and AI</h3><p lang="fr">Organisations qui déploient l'IA générative dans des processus produit soumis à des exigences de certification élevées.</p><p lang="en">Organizations deploying generative AI in product processes subject to demanding certification requirements.</p></div>
+    </div>
+    <div class="human">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26S3 18.5 3 10.5A6 6 0 0 1 15 7a6 6 0 0 1 12 3.5C27 18.5 15 26 15 26z" fill="var(--warm)"/></svg>
+      <p lang="fr">Je consacre aussi une partie de mon temps à des fondations et au service public. Les mêmes principes y valent : une organisation tient quand les personnes qui la font vivre y trouvent leur place.</p>
+      <p lang="en">I also devote part of my time to foundations and public service. The same principles apply: an organization holds when the people who keep it alive find their place in it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="parcours">
+  <div class="wrap split">
+    <div>
+      <h2 lang="fr">Parcours</h2><h2 lang="en">Background</h2>
+      <p lang="fr" style="margin-top:18px">J'ai dirigé la technologie en tant que CTO, puis accompagné des directions générales comme expert au BCG. J'ai travaillé dans des start-ups comme dans de grands groupes, ce qui me permet de connaître tout l'éventail des organisations possibles, et surtout de savoir ce qui passe de l'une à l'autre.</p>
+      <p lang="en" style="margin-top:18px">I led technology as a CTO, then advised executive teams as an expert at BCG. I have worked in start-ups and in large companies alike, which gives me the full range of possible organizations, and above all a sense of what carries over from one to the other.</p>
+      <p lang="fr">Ma spécificité : le monde physique, là où les produits sont des avions, des voitures, des appareils ou des médicaments. J'y accélère tout ce qui peut devenir numérique, et j'aide à choisir où le faire en priorité.</p>
+      <p lang="en">What sets me apart: the physical world, where products are aircraft, cars, appliances or medicines. There I accelerate everything that can become digital, and help decide where to do it first.</p>
+      <div class="chips"><span lang="fr">Aéronautique</span><span lang="en">Aerospace</span><span>Automobile</span><span lang="fr">Électroménager</span><span lang="en">Home appliances</span><span>Pharma</span><span lang="fr">Défense</span><span lang="en">Defense</span><span lang="fr">Spatial</span><span lang="en">Space</span><span lang="fr">Logiciel</span><span lang="en">Software</span></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b lang="fr">Ancien CTO</b><b lang="en">Former CTO</b><span lang="fr">J'ai tenu le rôle que j'aide aujourd'hui à concevoir.</span><span lang="en">I have held the role I now help design.</span></div>
+      <div class="fact"><b lang="fr">Ancien expert BCG</b><b lang="en">Former BCG expert</b><span lang="fr">L'habitude des enjeux et du langage des comités exécutifs.</span><span lang="en">Fluent in the stakes and language of executive committees.</span></div>
+      <div class="fact"><b lang="fr">Start-ups et grands groupes</b><b lang="en">Start-ups and large groups</b><span lang="fr">Les deux côtés de la vitesse et de l'échelle.</span><span lang="en">Both sides of speed and scale.</span></div>
+      <div class="fact"><b lang="fr">Monde physique</b><b lang="en">Physical world</b><span lang="fr">Accélérer la part numérique de produits certifiés.</span><span lang="en">Accelerating the digital side of certified products.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band think" id="reflexion">
+  <div class="wrap">
+    <span class="tag" lang="fr">Matière à réflexion</span><span class="tag" lang="en">Food for thought</span>
+    <div class="head">
+      <h2 lang="fr">Et si votre entreprise était un produit ?</h2>
+      <h2 lang="en">What if your company were a product?</h2>
+      <p lang="fr">Quand un dirigeant pense à long terme, il gagne à regarder son entreprise entière comme un produit dont il est propriétaire. Le comité exécutif en devient l'équipe produit.</p>
+      <p lang="en">When leaders think long term, they gain from seeing their entire company as a product they own. The executive committee becomes its product team.</p>
+    </div>
+    <dl>
+      <div><dt lang="fr">Des utilisateurs</dt><dt lang="en">Users</dt><dd lang="fr">Clients, collaborateurs, partenaires : chacun vit l'entreprise et en attend quelque chose.</dd><dd lang="en">Customers, employees, partners: each one experiences the company and expects something from it.</dd></div>
+      <div><dt lang="fr">Une feuille de route</dt><dt lang="en">A roadmap</dt><dd lang="fr">La stratégie, découpée en choix successifs que l'on peut tester et corriger.</dd><dd lang="en">Strategy, broken into successive choices that can be tested and corrected.</dd></div>
+      <div><dt lang="fr">Une dette</dt><dt lang="en">Debt</dt><dd lang="fr">Organisationnelle autant que technique, à rembourser avant qu'elle ne bloque tout.</dd><dd lang="en">Organizational as much as technical, to be paid down before it blocks everything.</dd></div>
+      <div><dt lang="fr">Des versions</dt><dt lang="en">Versions</dt><dd lang="fr">L'organisation évolue par versions successives, pas par ruptures.</dd><dd lang="en">The organization evolves through successive versions, not through ruptures.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="lire">
+  <div class="wrap">
+    <div class="head">
+      <h2 lang="fr">Me lire</h2><h2 lang="en">Read my writing</h2>
+      <p lang="fr">J'écris régulièrement sur la fin de l'agile tel qu'on l'a connu, sur l'engagement et sur ce que l'IA change au travail. C'est le meilleur moyen de savoir comment je pense avant de m'appeler.</p>
+      <p lang="en">I write regularly about the end of agile as we knew it, about engagement and about what AI changes at work. It is the best way to see how I think before calling me.</p>
+    </div>
+    <div class="read">
+      <a href="https://substack.com" rel="noopener"><b>Substack</b><span lang="fr">Les articles de fond, à recevoir par e-mail.</span><span lang="en">In-depth essays, delivered by email.</span></a>
+      <a href="https://www.linkedin.com" rel="noopener"><b>LinkedIn</b><span lang="fr">Les réflexions courtes, et le plus simple pour échanger.</span><span lang="en">Shorter thoughts, and the easiest place to talk.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap split">
+    <div>
+      <h2 lang="fr">Parlons de votre organisation</h2><h2 lang="en">Let's talk about your organization</h2>
+      <p lang="fr" style="margin-top:18px">Un premier échange suffit souvent à savoir si je peux vous être utile. Écrivez-moi par e-mail ou sur LinkedIn.</p>
+      <p lang="en" style="margin-top:18px">A first conversation is often enough to tell whether I can help. Write to me by email or on LinkedIn.</p>
+      <a class="mail" href="mailto:contact@digital-positive.com">contact@digital-positive.com</a>
+      <div class="cta">
+        <button class="btn hot" id="copyMail" type="button"><span lang="fr">Copier l'adresse</span><span lang="en">Copy address</span></button>
+        <a class="btn" href="https://www.linkedin.com" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="ok" id="ok" aria-live="polite"></p>
+    </div>
+    <div>
+      <h3 lang="fr">Vous pensez à quelqu'un ?</h3><h3 lang="en">Thinking of someone?</h3>
+      <p lang="fr" style="margin-top:10px">Si ces sujets parlent à un dirigeant de votre entourage, transmettez-lui cette page. C'est ainsi que la plupart de mes missions commencent.</p>
+      <p lang="en" style="margin-top:10px">If these topics speak to a leader you know, pass this page on. That is how most of my engagements begin.</p>
+      <div class="cta"><button class="btn" id="copyLink" type="button"><span lang="fr">Copier le lien de la page</span><span lang="en">Copy page link</span></button></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/logo-dark.png" alt="Digital Positive" width="640" height="237">
+  <span lang="fr">Version de travail : adresse e-mail et liens LinkedIn et Substack provisoires, identité visuelle à appliquer.</span>
+  <span lang="en">Working draft: email address and LinkedIn and Substack links are placeholders, visual identity to come.</span>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const T = {
+    fr: {a:'Transformations successives', a2:'ruptures et fatigue', b:'Évolution maîtrisée', b2:'ajustements continus', flow:'La technologie bouge tout, en continu', gate:'Point de contrôle et d\'alignement', human:'L\'humain, au centre par conception', okMail:'Adresse copiée.', okLink:'Lien copié : il ne reste qu\'à le transmettre.', fail:'Copie impossible ici : '},
+    en: {a:'Successive transformations', a2:'ruptures and fatigue', b:'Controlled evolution', b2:'continuous adjustments', flow:'Technology moves everything, continuously', gate:'Checkpoint and alignment point', human:'People at the center, by design', okMail:'Address copied.', okLink:'Link copied: just pass it on.', fail:'Copy not available here: '}
+  };
+  let lang = 'fr';
+  const s = document.getElementById('flow');
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight, narrow = W < 560;
+    const cy = H * 0.52, spread = H * 0.36;
+    const gates = narrow ? [0.3, 0.72] : [0.26, 0.52, 0.78];
+    const gw = Math.max(26, W * 0.045), pinch = 0.16;
+    let seed = 7;
+    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const n = narrow ? 18 : 30;
+    const f = x => gates.reduce((a, g) => a * (1 - (1 - pinch) * Math.exp(-(((x - g * W) / gw) ** 2))), 1);
+    let o = '';
+    for (let i = 0; i < n; i++) {
+      const off = (i / (n - 1)) * 2 - 1 + (rnd() - 0.5) * 0.06;
+      const ph = rnd() * 6.28, amp = 3 + rnd() * 6;
+      let d = '';
+      for (let k = 0; k <= 90; k++) {
+        const x = W * k / 90;
+        const y = cy + off * spread * f(x) + Math.sin(x / 70 + ph) * amp * f(x);
+        d += (k ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
+      }
+      const bright = rnd() < 0.38;
+      o += `<path d="${d}" fill="none" stroke="#9aa3b8" stroke-opacity="${(0.18 + Math.abs(off) * 0.2).toFixed(2)}" stroke-width="1.4"/>`;
+      if (bright) o += `<path class="run" d="${d}" fill="none" stroke="#E5AB1A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="70 810" stroke-dashoffset="${(rnd() * 880).toFixed(0)}" style="--d:${(2.4 + rnd() * 3).toFixed(2)}s"/>`;
+    }
+    const person = (x, y, sc) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${sc})"><circle cx="0" cy="-17" r="6.5" fill="#e0457f"/><path d="M-10 4c0-9 4-13 10-13s10 4 10 13z" fill="#e0457f"/></g>`;
+    gates.forEach((g, j) => {
+      const x = g * W, h = spread * pinch + 16;
+      o += `<ellipse cx="${x}" cy="${cy}" rx="${narrow ? 9 : 12}" ry="${h}" fill="none" stroke="#e0457f" stroke-width="2.6"/>`;
+      o += person(x, cy - h - 10, narrow ? 0.8 : 1);
+      o += person(x, cy + h + 30, narrow ? 0.8 : 1);
+    });
+    const t = T[lang];
+    o += `<text x="2" y="${(cy - spread - 14).toFixed(0)}" fill="#f0c85a">${t.flow}</text>`;
+    const gm = gates[Math.floor(gates.length / 2)] * W;
+    if (!narrow) o += `<text x="${gm + 22}" y="${(cy - spread * pinch - 34).toFixed(0)}" fill="#f7a8c8">${t.gate}</text>`;
+    o += `<text x="${gm}" y="${(cy + spread * pinch + 72).toFixed(0)}" text-anchor="middle" fill="#f27aa9">${t.human}</text>`;
+    s.innerHTML = o;
+  };
+  const ev = document.getElementById('evo');
+  const drawEvo = () => {
+    const W = ev.clientWidth, H = ev.clientHeight, narrow = W < 560;
+    const top = 50, bot = H - 20, mid = W * 0.46;
+    const y = v => bot - (bot - top) * v;
+    const rough = [0.25, 0.25, 0.7, 0.62, 0.15, 0.2, 0.85, 0.3, 0.35, 0.75, 0.22, 0.4];
+    let d = `M0,${y(rough[0])}`;
+    rough.forEach((v, i) => { if (i) { const x = mid * i / (rough.length - 1); d += ` L${(x - mid / 44).toFixed(1)},${y(rough[i - 1]).toFixed(1)} L${x.toFixed(1)},${y(v).toFixed(1)}`; } });
+    let g = `M${mid},${y(0.4)}`, dots = '';
+    const n = narrow ? 5 : 8;
+    for (let k = 1; k <= 40; k++) {
+      const x = mid + (W - 10 - mid) * k / 40, v = 0.4 + 0.42 * (k / 40) ** 0.9;
+      g += ` L${x.toFixed(1)},${y(v).toFixed(1)}`;
+      if (k % Math.round(40 / n) === 0) dots += `<circle cx="${x.toFixed(1)}" cy="${y(v).toFixed(1)}" r="6" fill="var(--warm)"/>`;
+    }
+    const t = T[lang];
+    ev.innerHTML = `<rect x="0" y="${top - 8}" width="${mid}" height="${bot - top + 16}" fill="var(--mute)" fill-opacity=".07"/>`
+      + `<line x1="${mid}" y1="${top - 30}" x2="${mid}" y2="${bot + 8}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>`
+      + `<path d="${d}" fill="none" stroke="var(--mute)" stroke-width="2.6" stroke-linejoin="round"/>`
+      + `<path d="${g}" fill="none" stroke="var(--coink)" stroke-width="3.4" stroke-linecap="round"/>` + dots
+      + `<text x="4" y="18" fill="var(--mute)">${t.a}</text>${narrow ? '' : `<text x="4" y="36" fill="var(--mute)" font-weight="500">${t.a2}</text>`}`
+      + `<text x="${mid + 14}" y="18" fill="var(--coink)">${t.b}</text>${narrow ? '' : `<text x="${mid + 14}" y="36" fill="var(--warm)" font-weight="500">${t.b2}</text>`}`;
+  };
+  const ro = new ResizeObserver(() => { draw(); drawEvo(); });
+  ro.observe(s);
+  ro.observe(ev);
+
+  const team = document.getElementById('team');
+  team.innerHTML = Array.from({length: 11}, (_, i) => `<svg viewBox="0 0 26 30"><circle cx="13" cy="8" r="6" fill="${i % 3 === 1 ? 'var(--coink)' : 'var(--warm)'}"/><path d="M2 30c0-8 5-13 11-13s11 5 11 13z" fill="${i % 3 === 1 ? 'var(--coink)' : 'var(--warm)'}"/></svg>`).join('');
+
+  const setLang = l => {
+    lang = l;
+    root.dataset.l = l;
+    root.lang = l;
+    document.getElementById('b-fr').setAttribute('aria-pressed', l === 'fr');
+    document.getElementById('b-en').setAttribute('aria-pressed', l === 'en');
+    try { localStorage.setItem('dp-lang', l); } catch (e) {}
+    draw();
+    drawEvo();
+  };
+  document.getElementById('b-fr').addEventListener('click', () => { setLang('fr'); history.replaceState(null, '', '#fr'); });
+  document.getElementById('b-en').addEventListener('click', () => { setLang('en'); history.replaceState(null, '', '#en'); });
+  let start = 'fr';
+  try { start = localStorage.getItem('dp-lang') || start; } catch (e) {}
+  if (location.hash === '#en' || location.hash === '#fr') start = location.hash.slice(1);
+  setLang(start);
+
+  const ok = document.getElementById('ok');
+  const copy = async (txt, key) => {
+    try { await navigator.clipboard.writeText(txt); ok.textContent = T[lang][key]; }
+    catch (e) { ok.textContent = T[lang].fail + txt; }
+  };
+  document.getElementById('copyMail').addEventListener('click', () => copy('contact@digital-positive.com', 'okMail'));
+  document.getElementById('copyLink').addEventListener('click', () => copy('https://www.digital-positive.com', 'okLink'));
+}
+</script>
+</body>
+</html>
