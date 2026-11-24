@@ -90,6 +90,9 @@ td.new{font-weight:500;background:color-mix(in srgb,var(--gold) 12%,transparent)
 .think dt{font:600 19px var(--f);margin-bottom:6px}
 .think dd{margin:0;color:#fff;font-size:15.5px}
 .tag{display:inline-block;background:#fff;color:#C7266D;font-weight:600;font-size:14px;border-radius:4px;padding:3px 10px;margin-bottom:16px}
+.inv{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:24px 64px;align-items:center}
+.big{font:700 clamp(80px,12vw,150px)/1 var(--f);letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+.bignote{color:var(--mute);font-size:15px;margin-top:10px}
 .levers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .lever{border-top:3px solid;border-image:var(--grad) 1;padding-top:18px}
 .lever svg{width:40px;height:40px;margin-bottom:10px}
@@ -121,7 +124,7 @@ td.new{font-weight:500;background:color-mix(in srgb,var(--gold) 12%,transparent)
 .ok{font-size:14px;min-height:20px;color:#fff}
 footer{padding:26px max(5vw,16px);font-size:14px;background:#161c28;color:#a9afbd;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between;border-top:3px solid;border-image:var(--grad) 1}
 footer img{height:40px;width:auto;display:block}
-@media(max-width:900px){.hero,.head,.split{grid-template-columns:minmax(0,1fr)}.levers,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero,.head,.split,.inv{grid-template-columns:minmax(0,1fr)}.levers,.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.grid4,.read{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}.brand span{display:none}.brand img{height:44px}.fig{height:340px}.ex div{font-size:13.5px;padding:8px 2px}th,td{padding:10px 8px;font-size:14.5px}tbody th{width:auto}.cmp thead{display:none}.cmp tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.cmp th,.cmp td{border:0;padding:4px 0}.cmp td.new{padding:6px 8px;border-radius:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.run{animation:none}}
 </style>
@@ -145,8 +148,8 @@ footer img{height:40px;width:auto;display:block}
       <h1 lang="fr">La technologie donne désormais le rythme. <em>L'humain doit être au centre, par conception.</em></h1>
       <h1 lang="en">Technology now sets the pace. <em>People must be at the center, by design.</em></h1>
       <div>
-        <p lang="fr">L'agile, dans sa forme Scrum, a été pensé pour un monde où les revues humaines donnaient le tempo. Avec l'IA, c'est la technologie qui bouge tout. J'aide les dirigeants à reconstruire leur organisation produit autour de ce qui ne s'automatise pas : les personnes, leurs limites et leurs valeurs.</p>
-        <p lang="en">Agile, in its Scrum form, was built for a world where human reviews set the tempo. With AI, technology moves everything. I help leaders rebuild their product organization around what cannot be automated: people, their limits and their values.</p>
+        <p lang="fr">L'agile, dans sa forme Scrum, a été pensé pour un monde où les revues humaines donnaient le tempo. Avec l'IA, celle d'aujourd'hui comme celles qui viennent, c'est la technologie qui bouge tout. J'aide les dirigeants à reconstruire leur organisation produit autour des personnes : ce sont elles qui rendent l'alignement durable et garantissent la souveraineté de l'entreprise.</p>
+        <p lang="en">Agile, in its Scrum form, was built for a world where human reviews set the tempo. With AI, today's and whatever comes next, technology moves everything. I help leaders rebuild their product organization around people: they are the ones who make alignment last and keep the company sovereign over its choices.</p>
         <div class="cta">
           <a class="btn hot" href="#contact"><span lang="fr">Me contacter</span><span lang="en">Get in touch</span></a>
           <a class="btn" href="#lire"><span lang="fr">Me lire</span><span lang="en">Read my writing</span></a>
@@ -164,18 +167,20 @@ footer img{height:40px;width:auto;display:block}
 <section class="band" id="change">
   <div class="wrap">
     <div class="head">
-      <h2 lang="fr">Le rythme ne vient plus des humains</h2>
+      <h2 lang="fr">Le rythme ne vient plus des personnes</h2>
       <h2 lang="en">The pace no longer comes from people</h2>
-      <p lang="fr">Mon expérience vient de l'agile, appliqué jusque dans l'aéronautique et la pharma. C'est précisément pour cela que je peux dire ce qui ne tient plus : quand le développement change de nature, ses cérémonies ne suffisent plus. Ses valeurs, elles, comptent plus que jamais.</p>
-      <p lang="en">My experience comes from agile, applied all the way to aerospace and pharma. That is exactly why I can say what no longer holds: when software development changes its nature, the ceremonies stop being enough. The values matter more than ever.</p>
+      <p lang="fr">Mon expérience vient de l'agile, appliqué jusque dans l'aéronautique et la pharma. C'est précisément pour cela que je peux dire ce qui ne tient plus : quand le développement change de nature, ses cérémonies ne suffisent plus. Et les grands modèles de langage ne sont qu'une étape : viennent les modèles du monde, les IA décentralisées, et d'autres encore.</p>
+      <p lang="en">My experience comes from agile, applied all the way to aerospace and pharma. That is exactly why I can say what no longer holds: when software development changes its nature, the ceremonies stop being enough. And large language models are only one step: world models, decentralized AI and more are on their way.</p>
     </div>
     <div class="scroll">
       <table class="cmp">
         <thead><tr><th></th><th class="old"><span lang="fr">Hier : l'agile Scrum</span><span lang="en">Yesterday: Scrum agile</span></th><th class="new"><span lang="fr">Aujourd'hui</span><span lang="en">Today</span></th></tr></thead>
         <tbody>
           <tr><th><span lang="fr">Qui donne le rythme</span><span lang="en">What sets the pace</span></th><td class="old"><span lang="fr">Le sprint et ses revues humaines</span><span lang="en">The sprint and its human reviews</span></td><td class="new"><span lang="fr">La technologie, qui change en continu</span><span lang="en">Technology, changing continuously</span></td></tr>
-          <tr><th><span lang="fr">À quoi servent les réunions</span><span lang="en">What meetings are for</span></th><td class="old"><span lang="fr">Planifier et faire le point</span><span lang="en">Planning and status</span></td><td class="new"><span lang="fr">Contrôler et aligner, au bon moment</span><span lang="en">Checking and aligning, at the right moment</span></td></tr>
-          <tr><th><span lang="fr">La place de l'humain</span><span lang="en">Where people stand</span></th><td class="old"><span lang="fr">Implicite : les cérémonies la supposaient</span><span lang="en">Implicit: the ceremonies assumed it</span></td><td class="new"><span lang="fr">Intentionnelle : au centre, avec ses limites et ses valeurs</span><span lang="en">Intentional: at the center, with their limits and their values</span></td></tr>
+          <tr><th><span lang="fr">La contrainte autour de laquelle on s'organise</span><span lang="en">The constraint we organize around</span></th><td class="old"><span lang="fr">Le temps de développement</span><span lang="en">Development time</span></td><td class="new"><span lang="fr">Le temps des personnes : leur attention, leur jugement</span><span lang="en">People's time: their attention and judgment</span></td></tr>
+          <tr><th><span lang="fr">Ce qui limite le progrès</span><span lang="en">What limits progress</span></th><td class="old"><span lang="fr">La capacité à livrer</span><span lang="en">Capacity to deliver</span></td><td class="new"><span lang="fr">L'adoption de l'IA : la confiance dans la précision et l'alignement de ce qu'elle produit, pour chacun et pour l'organisation entière</span><span lang="en">AI adoption: trust in the precision and alignment of what it produces, for each person and for the organization as a whole</span></td></tr>
+          <tr><th><span lang="fr">À quoi servent les réunions</span><span lang="en">What meetings are for</span></th><td class="old"><span lang="fr">Planifier et faire le point</span><span lang="en">Planning and status</span></td><td class="new"><span lang="fr">Contrôler et aligner : c'est là que se dépense le temps des personnes</span><span lang="en">Checking and aligning: where people's time is now spent</span></td></tr>
+          <tr><th><span lang="fr">La place des personnes</span><span lang="en">Where people stand</span></th><td class="old"><span lang="fr">Implicite : les cérémonies la supposaient</span><span lang="en">Implicit: the ceremonies assumed it</span></td><td class="new"><span lang="fr">Intentionnelle : au centre, comme source de l'alignement durable et de la souveraineté</span><span lang="en">Intentional: at the center, as the source of lasting alignment and sovereignty</span></td></tr>
           <tr><th><span lang="fr">Le rôle de la méthode</span><span lang="en">The role of method</span></th><td class="old"><span lang="fr">Un cadre à appliquer</span><span lang="en">A framework to apply</span></td><td class="new"><span lang="fr">Un système à concevoir, qui évolue avec la technologie</span><span lang="en">A system to design, evolving with the technology</span></td></tr>
         </tbody>
       </table>
@@ -186,10 +191,10 @@ footer img{height:40px;width:auto;display:block}
 <section class="band zone" id="topdown">
   <div class="wrap split">
     <div>
-      <h2 lang="fr">Les problèmes descendent. Les solutions montent.</h2>
-      <h2 lang="en">Problems come from the top. Solutions come from the bottom.</h2>
-      <p lang="fr" style="margin-top:18px">Les problèmes se posent au comité exécutif : stratégie, coûts, certification, arrivée de l'IA. Les solutions naissent dans les équipes qui touchent la technologie tous les jours. Mon travail est de construire le circuit entre les deux, et de le faire tenir.</p>
-      <p lang="en" style="margin-top:18px">Problems surface in the executive committee: strategy, cost, certification, the arrival of AI. Solutions emerge in the teams that touch the technology every day. My job is to build the circuit between the two, and to make it last.</p>
+      <h2 lang="fr">La direction fixe le cap. Les solutions naissent dans les équipes.</h2>
+      <h2 lang="en">Leadership sets the direction. Solutions grow from the teams.</h2>
+      <p lang="fr" style="margin-top:18px">Les grands enjeux se posent au comité exécutif : stratégie, coûts, certification, arrivée de l'IA. C'est là qu'ils doivent être posés. Mais les solutions durables naissent dans les équipes qui touchent la technologie tous les jours. Mon travail est de construire le circuit entre les deux, et de le faire tenir.</p>
+      <p lang="en" style="margin-top:18px">The big stakes are set in the executive committee: strategy, cost, certification, the arrival of AI. That is where they belong. But lasting solutions grow from the teams that touch the technology every day. My job is to build the circuit between the two, and to make it last.</p>
       <ul class="qs">
         <li><b>CEO</b><span lang="fr">Comment l'organisation produit sert-elle la stratégie et la vitesse ?</span><span lang="en">How does the product organization serve strategy and speed?</span></li>
         <li><b>CTO</b><span lang="fr">Comment l'ingénierie absorbe-t-elle des outils qui changent chaque trimestre ?</span><span lang="en">How does engineering absorb tools that change every quarter?</span></li>
@@ -199,7 +204,7 @@ footer img{height:40px;width:auto;display:block}
     </div>
     <div class="flowdia" aria-hidden="true">
       <div class="ex"><div>CEO</div><div>CTO</div><div>CFO</div><div>CHRO</div></div>
-      <div class="arrow dn"><svg width="22" height="46" viewBox="0 0 22 46"><path d="M11 2v38M3 32l8 10 8-10" fill="none" stroke="currentColor" stroke-width="3"/></svg><span lang="fr">Les problèmes</span><span lang="en">Problems</span></div>
+      <div class="arrow dn"><svg width="22" height="46" viewBox="0 0 22 46"><path d="M11 2v38M3 32l8 10 8-10" fill="none" stroke="currentColor" stroke-width="3"/></svg><span lang="fr">Le cap et les enjeux</span><span lang="en">Direction and stakes</span></div>
       <div class="sys"><span lang="fr">Le système : rendez-vous, rôles, cadence</span><span lang="en">The system: meetings, roles, cadence</span></div>
       <div class="arrow up"><svg width="22" height="46" viewBox="0 0 22 46"><path d="M11 44V6M3 14l8-10 8 10" fill="none" stroke="currentColor" stroke-width="3"/></svg><span lang="fr">Les solutions</span><span lang="en">Solutions</span></div>
       <div class="team" id="team"></div>
@@ -207,13 +212,31 @@ footer img{height:40px;width:auto;display:block}
   </div>
 </section>
 
-<section class="band" id="approche">
+<section class="band" id="invisible">
+  <div class="wrap inv">
+    <div>
+      <p class="big">≈30&nbsp;%</p>
+      <p class="bignote" lang="fr">Mon estimation, tirée de mon expérience de l'agile.</p>
+      <p class="bignote" lang="en">My estimate, drawn from my agile experience.</p>
+    </div>
+    <div>
+      <h2 lang="fr">La valeur invisible du management</h2>
+      <h2 lang="en">The invisible value of management</h2>
+      <p lang="fr" style="margin-top:18px">La façon dont on manage les personnes, dont on les motive, dont on prend en compte leurs attentes d'apprentissage, porte une valeur et des coûts que personne ne voit dans les comptes. Je les estime à environ 30 % de la performance d'une organisation.</p>
+      <p lang="en" style="margin-top:18px">The way we manage people, motivate them and take their expectations for learning into account carries value and costs that never show in the accounts. I estimate them at roughly 30% of an organization's performance.</p>
+      <p lang="fr">Et je sais à quel point un management médiocre peut noyer la performance des meilleures équipes.</p>
+      <p lang="en">And I know how easily poor management can drown the performance of the best teams.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="approche">
   <div class="wrap">
     <div class="head">
       <h2 lang="fr">Du changement brutal à l'évolution maîtrisée</h2>
       <h2 lang="en">From brutal change to controlled evolution</h2>
-      <p lang="fr">Je n'emmène pas une organisation d'un point A à un point B : quand la technologie bouge sans cesse, il n'y a plus de point B. Je l'aide à sortir des changements brutaux et successifs, qui épuisent les équipes, pour entrer dans une évolution maîtrisée, où elle s'ajuste en continu.</p>
-      <p lang="en">I don't take an organization from point A to point B: when technology never stops moving, there is no point B. I help it leave behind brutal, successive changes that wear teams out, and move into controlled evolution, where it adjusts continuously.</p>
+      <p lang="fr">Je n'emmène pas une organisation d'un point A à un point B : quand la technologie bouge sans cesse, il n'y a plus de point B. Je l'aide à sortir des changements brutaux et successifs, qui épuisent les équipes, pour entrer dans une évolution maîtrisée, où elle s'ajuste en continu. L'enjeu est aussi celui des compétences : sans attention, l'IA repousse les personnes vers des savoir-faire de plus en plus étroits, et les cantonne aux tâches à faible valeur ajoutée. Une évolution maîtrisée fait l'inverse.</p>
+      <p lang="en">I don't take an organization from point A to point B: when technology never stops moving, there is no point B. I help it leave behind brutal, successive changes that wear teams out, and move into controlled evolution, where it adjusts continuously. Skills are at stake too: left unchecked, AI pushes people into narrower and narrower skills and corners them in the lowest value-added tasks. Controlled evolution does the opposite.</p>
     </div>
     <div class="evo"><svg id="evo" role="img" aria-label="À gauche, une courbe heurtée de transformations successives ; à droite, une courbe régulière d'évolution maîtrisée, jalonnée de points de contrôle"></svg></div>
     <p class="evocap"><span lang="fr">Pour y parvenir, j'agis sur trois leviers.</span><span lang="en">To get there, I work on three levers.</span></p>
@@ -221,14 +244,14 @@ footer img{height:40px;width:auto;display:block}
       <div class="lever">
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 12h12c4 0 4 8 6 8M2 28h12c4 0 4-8 6-8h18" fill="none" stroke="var(--coink)" stroke-width="2.4"/><circle cx="21" cy="20" r="6" fill="none" stroke="var(--warm)" stroke-width="2.4"/></svg>
         <h3 lang="fr">Des rendez-vous qui contrôlent et alignent</h3><h3 lang="en">Meetings that check and align</h3>
-        <p lang="fr">Moins de cérémonies, mieux placées. Chacune contrôle (qualité, risques, certification) et aligne (sens, priorités), au moment où la technologie l'exige.</p>
-        <p lang="en">Fewer ceremonies, better placed. Each one checks (quality, risk, certification) and aligns (purpose, priorities), at the moment the technology requires it.</p>
+        <p lang="fr">On optimise toujours autour de la contrainte. En développement agile, c'était le temps de codage ; aujourd'hui, c'est le temps des personnes. Les rendez-vous deviennent l'unité d'organisation : moins nombreux, mieux placés, chacun contrôle (précision, risques, certification) et aligne (sens, priorités).</p>
+        <p lang="en">You always optimize around the constraint. In agile software development, it was coding time; today, it is people's time. Meetings become the unit of organization: fewer, better placed, each one checking (precision, risk, certification) and aligning (purpose, priorities).</p>
       </div>
       <div class="lever">
         <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="12" r="6" fill="var(--warm)"/><path d="M3 36c0-7 5-12 11-12s11 5 11 12" fill="var(--warm)"/><circle cx="29" cy="14" r="5" fill="none" stroke="var(--coink)" stroke-width="2.2"/><path d="M22 36c1-6 4-9 7-9s7 3 8 9" fill="none" stroke="var(--coink)" stroke-width="2.2"/></svg>
         <h3 lang="fr">Des rôles redessinés avec ceux qui les tiennent</h3><h3 lang="en">Roles redesigned with the people who hold them</h3>
-        <p lang="fr">Quand l'IA déplace le travail, les rôles changent. Je les fais évoluer avec les personnes concernées, en tenant compte de leurs limites autant que de leurs forces.</p>
-        <p lang="en">When AI shifts the work, roles change. I evolve them with the people concerned, taking their limits into account as much as their strengths.</p>
+        <p lang="fr">Quand l'IA déplace le travail, elle tend à réduire chacun à un savoir-faire de plus en plus étroit. Je redessine les rôles avec les personnes concernées, pour qu'ils s'élargissent au lieu de se rétrécir.</p>
+        <p lang="en">When AI shifts the work, it tends to reduce everyone to an ever narrower skill. I redesign roles with the people concerned, so that they widen instead of shrinking.</p>
       </div>
       <div class="lever">
         <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 35h9v-8h9v-9h9V8h7" fill="none" stroke="var(--coink)" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 3l6 5-6 5" fill="none" stroke="var(--coink)" stroke-width="2.6"/></svg>
@@ -240,7 +263,7 @@ footer img{height:40px;width:auto;display:block}
   </div>
 </section>
 
-<section class="band zone" id="situations">
+<section class="band" id="situations">
   <div class="wrap">
     <div class="head">
       <h2 lang="fr">Les situations où l'on m'appelle</h2><h2 lang="en">When companies call me</h2>
@@ -274,9 +297,9 @@ footer img{height:40px;width:auto;display:block}
       </article>
       <article class="card">
         <h3 lang="fr">Déployer l'IA sans perdre les personnes</h3><h3 lang="en">Deploying AI without losing people</h3>
-        <p lang="fr">L'IA générative change les métiers plus vite que les organisations ne savent les redessiner. Je fais en sorte que les rôles évoluent avec les personnes, et non contre elles, y compris dans des processus certifiés.</p>
-        <p lang="en">Generative AI changes jobs faster than organizations can redesign them. I make sure roles evolve with people, not against them, including in certified processes.</p>
-        <p class="t" lang="fr">Typiquement : l'IA générative entre dans les processus produit.</p><p class="t" lang="en">Typically: generative AI entering product processes.</p>
+        <p lang="fr">L'IA, générative aujourd'hui, demain modèles du monde ou IA décentralisées, change les métiers plus vite que les organisations ne savent les redessiner. Son adoption repose sur la confiance dans la précision et l'alignement de ce qu'elle produit. Je fais en sorte que les rôles évoluent avec les personnes, et non contre elles, y compris dans des processus certifiés.</p>
+        <p lang="en">AI, generative today, tomorrow world models or decentralized AI, changes jobs faster than organizations can redesign them. Its adoption rests on trust in the precision and alignment of what it produces. I make sure roles evolve with people, not against them, including in certified processes.</p>
+        <p class="t" lang="fr">Typiquement : l'IA entre dans les processus produit, mais personne ne se fie vraiment à ses résultats.</p><p class="t" lang="en">Typically: AI enters product processes, but nobody really trusts its output.</p>
       </article>
     </div>
   </div>
@@ -291,8 +314,8 @@ footer img{height:40px;width:auto;display:block}
     </div>
     <div class="grid3">
       <div class="who"><h3>Scale-ups</h3><p lang="fr">Défense, new space, deeptech, pharma : des entreprises qui ont un produit et doivent grandir sans perdre ce qui fait leur force.</p><p lang="en">Defense, new space, deep tech, pharma: companies with a product that must grow without losing what makes them strong.</p></div>
-      <div class="who"><h3 lang="fr">Grands groupes</h3><h3 lang="en">Large companies</h3><p lang="fr">Industriels et entreprises technologiques qui veulent adopter les pratiques produit des start-ups sans déstabiliser ce qui fonctionne.</p><p lang="en">Industrial and technology companies that want start-up product practices without destabilizing what already works.</p></div>
-      <div class="who"><h3 lang="fr">Produits certifiés et IA</h3><h3 lang="en">Certified products and AI</h3><p lang="fr">Organisations qui déploient l'IA générative dans des processus produit soumis à des exigences de certification élevées.</p><p lang="en">Organizations deploying generative AI in product processes subject to demanding certification requirements.</p></div>
+      <div class="who"><h3 lang="fr">Grands groupes</h3><h3 lang="en">Large companies</h3><p lang="fr">Des groupes qui veulent renforcer une capacité interne précise grâce aux meilleures pratiques du marché. J'interviens sur un périmètre ciblé, là où l'effet de levier est le plus fort.</p><p lang="en">Companies that want to boost one specific internal capability with best-of-breed practices. I work on a focused scope, where the leverage is highest.</p></div>
+      <div class="who"><h3 lang="fr">Produits certifiés et IA</h3><h3 lang="en">Certified products and AI</h3><p lang="fr">Organisations qui déploient l'IA dans des processus produit soumis à des exigences de certification élevées.</p><p lang="en">Organizations deploying AI in product processes subject to demanding certification requirements.</p></div>
     </div>
     <div class="human">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 26S3 18.5 3 10.5A6 6 0 0 1 15 7a6 6 0 0 1 12 3.5C27 18.5 15 26 15 26z" fill="var(--warm)"/></svg>
@@ -302,7 +325,37 @@ footer img{height:40px;width:auto;display:block}
   </div>
 </section>
 
-<section class="band zone" id="parcours">
+<section class="band zone" id="methode">
+  <div class="wrap">
+    <div class="head">
+      <h2 lang="fr">Comment je travaille</h2><h2 lang="en">How I work</h2>
+      <p lang="fr">Pas comme un cabinet de conseil classique : en partenariat, avec l'objectif que vous n'ayez plus besoin de moi.</p>
+      <p lang="en">Not as a classic consultant: in partnership, with the goal that you no longer need me.</p>
+    </div>
+    <div class="levers">
+      <div class="lever">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="20" r="10" fill="none" stroke="var(--coink)" stroke-width="2.4"/><circle cx="26" cy="20" r="10" fill="none" stroke="var(--warm)" stroke-width="2.4"/></svg>
+        <h3 lang="fr">En partenariat</h3><h3 lang="en">In partnership</h3>
+        <p lang="fr">Je travaille avec vos dirigeants et vos équipes, pas à leur place. Les décisions restent les vôtres.</p>
+        <p lang="en">I work with your leaders and teams, not instead of them. The decisions remain yours.</p>
+      </div>
+      <div class="lever">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20h24M20 11l9 9-9 9" fill="none" stroke="var(--coink)" stroke-width="2.6"/><circle cx="34" cy="20" r="4" fill="var(--warm)"/></svg>
+        <h3 lang="fr">Transfert de savoir</h3><h3 lang="en">Knowledge transfer</h3>
+        <p lang="fr">Chaque étape laisse une compétence dans l'entreprise : façons de décider, de s'organiser, de faire évoluer les rôles.</p>
+        <p lang="en">Every step leaves a capability behind: ways to decide, to organize, to evolve roles.</p>
+      </div>
+      <div class="lever">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="22" rx="4" fill="none" stroke="var(--coink)" stroke-width="2.4"/><path d="M12 20h4M19 20h4M26 20h2" stroke="var(--warm)" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3 lang="fr">Avec l'IA</h3><h3 lang="en">With AI</h3>
+        <p lang="fr">Je travaille moi-même avec l'IA, et je peux itérer directement avec le LLM affiné de votre entreprise.</p>
+        <p lang="en">I work with AI myself, and can iterate directly with your company's fine-tuned LLM.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="parcours">
   <div class="wrap split">
     <div>
       <h2 lang="fr">Parcours</h2><h2 lang="en">Background</h2>
