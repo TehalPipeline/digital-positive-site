@@ -61,16 +61,25 @@ nav a.l:hover{opacity:1;text-decoration:underline}
 .chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
 .chips.g span{border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
 .chips.n span{border-color:color-mix(in srgb,var(--coink) 45%,transparent)}
+.scope{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;align-items:stretch}
+.ctx{border:1.5px dashed var(--line);border-radius:8px;padding:22px 24px;color:var(--mute)}
+.ctx small,.tag{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.ctx h3{font-size:18px;margin-bottom:10px;color:var(--mute)}
+.ctx p{font-size:15px}
+.card.focus{border:2px solid var(--warm);padding:28px 30px 22px}
+.tag{background:var(--warm);color:#fff;border-radius:4px;padding:3px 10px}
+.focus h3{font-size:clamp(22px,2.4vw,28px)}
+.focus p{color:var(--ink);font-size:17.5px;max-width:58ch}
 .cyc{margin-top:36px;border:1px solid var(--line);border-radius:10px;padding:26px;background:var(--bg)}
-.cyc h3{margin-bottom:18px}
-.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:14px;margin-bottom:12px}
-.row>span{font-size:15px;font-weight:600;color:var(--mute)}
-.bar{display:flex;height:46px;font-size:14px;font-weight:600}
-.bar div{display:flex;align-items:center;padding:0 12px;white-space:nowrap;overflow:hidden}
-.dig{background:#E5AB1A;color:#1F2736;border-radius:6px 0 0 6px}
-.phy{background:#1F2736;color:#fff;border-radius:0 6px 6px 0;flex:0 0 30%;background-image:repeating-linear-gradient(135deg,transparent 0 9px,rgba(255,255,255,.08) 9px 18px)}
-.gain{flex:1;border:1.5px dashed var(--warm);border-left:0;border-radius:0 6px 6px 0;color:var(--warm);margin-left:6px}
-.cycnote{color:var(--mute);font-size:15px;margin:14px 0 0}
+.cyc h3{margin-bottom:6px}
+.cycsub{color:var(--mute);font-size:15px;margin:0 0 14px}
+.cycfig{position:relative;height:380px}
+.cycfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cycfig text{font:600 14px var(--f)}
+.cycnote{color:var(--mute);font-size:15px;margin:10px 0 0}
+.q .judge{font-size:17px;color:var(--ink);margin-top:16px}
+.q .judge b{color:var(--warm)}
+.lost span.ppl{background:#fff;color:#C7266D;border-color:#fff;font-weight:700;text-decoration-color:#C7266D}
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .q{border-top:3px solid;border-image:var(--grad) 1;padding-top:20px}
 .q b{display:block;font:700 54px/1 var(--f);letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
@@ -107,7 +116,7 @@ nav a.l:hover{opacity:1;text-decoration:underline}
 footer{padding:26px max(5vw,16px);font-size:14px;background:#161c28;color:#a9afbd;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between;border-top:3px solid;border-image:var(--grad) 1}
 footer img{height:40px;width:auto;display:block}
 @media(max-width:900px){.hero,.head,.split{grid-template-columns:minmax(0,1fr)}.levers{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.two,.qs,.fork,.next,.read{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}.brand span{display:none}.brand img{height:44px}.fig{height:320px}.row{grid-template-columns:minmax(0,1fr);gap:6px}.bar{font-size:13px;height:50px}.bar div{padding:0 8px;white-space:normal;line-height:1.15}.cyc{padding:18px}}
+@media(max-width:700px){.two,.qs,.fork,.next,.read{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}.brand span{display:none}.brand img{height:44px}.fig{height:320px}.scope{grid-template-columns:minmax(0,1fr)}.cycfig{height:400px}.cyc{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.run{animation:none}}
 </style>
 </head>
@@ -155,34 +164,35 @@ footer img{height:40px;width:auto;display:block}
     <div class="head">
       <div>
         <span class="kicker" lang="fr">Pourquoi maintenant</span><span class="kicker" lang="en">Why now</span>
-        <h2 lang="fr">L'IA accélère d'abord là où tout se vérifie</h2>
-        <h2 lang="en">AI accelerates first where everything can be verified</h2>
+        <h2 lang="fr">Le monde physique obéit à d'autres règles</h2>
+        <h2 lang="en">The physical world plays by other rules</h2>
       </div>
-      <p lang="fr">L'IA bouleverse radicalement le développement logiciel et les mathématiques. Gardons pourtant à l'esprit que ce sont des domaines dits « vérifiables » : 100 % virtuels et hautement formalisés. Le monde physique obéit à d'autres règles.</p>
-      <p lang="en">AI is radically disrupting software development and mathematics. But let's keep in mind that these are known as "verifiable" domains: 100% virtual and highly formalized. The physical world plays by other rules.</p>
+      <p lang="fr">L'IA bouleverse radicalement le développement logiciel et les mathématiques. Mais ce sont des domaines dits « vérifiables » : 100 % virtuels et hautement formalisés, où un résultat peut être vérifié aussitôt produit. Ce n'est pas le cas de vos produits.</p>
+      <p lang="en">AI is radically disrupting software development and mathematics. But these are known as "verifiable" domains: 100% virtual and highly formalized, where a result can be checked as soon as it is produced. Your products are not.</p>
     </div>
-    <div class="two">
-      <article class="card">
+    <div class="scope">
+      <aside class="ctx">
+        <small lang="fr">Le point de départ</small><small lang="en">The starting point</small>
         <h3 lang="fr">Les domaines vérifiables</h3><h3 lang="en">Verifiable domains</h3>
-        <p lang="fr">Logiciel, mathématiques. Tout est virtuel et formalisé : un résultat peut être vérifié aussitôt produit. C'est là que l'IA va le plus vite.</p>
-        <p lang="en">Software, mathematics. Everything is virtual and formalized: a result can be checked as soon as it is produced. This is where AI moves fastest.</p>
-        <div class="chips g"><span lang="fr">100 % virtuel</span><span lang="en">100% virtual</span><span lang="fr">Hautement formalisé</span><span lang="en">Highly formalized</span><span lang="fr">Vérifiable</span><span lang="en">Verifiable</span></div>
-      </article>
-      <article class="card">
+        <p lang="fr">Logiciel et mathématiques : c'est là que l'IA va le plus vite aujourd'hui, parce que tout s'y vérifie.</p>
+        <p lang="en">Software and mathematics: this is where AI moves fastest today, because everything there can be verified.</p>
+        <div class="chips g"><span lang="fr">100 % virtuel</span><span lang="en">100% virtual</span><span lang="fr">Hautement formalisé</span><span lang="en">Highly formalized</span></div>
+      </aside>
+      <article class="card focus">
+        <span class="tag" lang="fr">Mon terrain</span><span class="tag" lang="en">Where I work</span>
         <h3 lang="fr">Le monde physique</h3><h3 lang="en">The physical world</h3>
         <p lang="fr">L'accélération viendra des modèles du monde, des jumeaux numériques et des outils de simulation. Mais la plupart des industries exigeront toujours une validation physique finale, avec des coûts et des délais incompressibles.</p>
         <p lang="en">Acceleration will come from world models, digital twins and simulation tools. But most industries will still require a final physical validation, with incompressible costs and time.</p>
-        <div class="chips n"><span lang="fr">Aéronautique</span><span lang="en">Aerospace</span><span lang="fr">Automobile</span><span lang="en">Automotive</span><span>Pharma</span><span>Machines</span></div>
+        <div class="chips n"><span lang="fr">Aéronautique</span><span lang="en">Aerospace</span><span lang="fr">Automobile</span><span lang="en">Automotive</span><span>Pharma</span><span>Machines</span><span lang="fr">Défense</span><span lang="en">Defense</span><span lang="fr">Spatial</span><span lang="en">Space</span></div>
       </article>
     </div>
-    <div class="cyc" role="img" aria-label="Le cycle de développement d'un produit physique : l'IA raccourcit la partie numérique, la validation physique garde la même durée">
+    <div class="cyc">
       <h3 lang="fr">Le cycle d'un produit physique</h3><h3 lang="en">The cycle of a physical product</h3>
-      <div class="row"><span lang="fr">Aujourd'hui</span><span lang="en">Today</span>
-        <div class="bar"><div class="dig" style="flex:0 0 66%"><span lang="fr">Numérique : conception, simulation</span><span lang="en">Digital: design, simulation</span></div><div class="phy"><span lang="fr">Validation physique</span><span lang="en">Physical validation</span></div></div></div>
-      <div class="row"><span lang="fr">Avec l'IA</span><span lang="en">With AI</span>
-        <div class="bar"><div class="dig" style="flex:0 0 26%"><span lang="fr">Numérique</span><span lang="en">Digital</span></div><div class="phy"><span lang="fr">Validation physique</span><span lang="en">Physical validation</span></div><div class="gain"><span lang="fr">Gagné</span><span lang="en">Saved</span></div></div></div>
-      <p class="cycnote" lang="fr">L'IA comprime la part numérique. La validation physique, elle, ne rétrécit pas.</p>
-      <p class="cycnote" lang="en">AI compresses the digital part. Physical validation does not shrink.</p>
+      <p class="cycsub" lang="fr">Comme en ingénierie concourante par ensembles (SBCE) : on garde plusieurs options ouvertes, puis on resserre l'entonnoir.</p>
+      <p class="cycsub" lang="en">As in set-based concurrent engineering (SBCE): keep several options open, then narrow the funnel.</p>
+      <div class="cycfig"><svg id="cycle" role="img" aria-label="Deux entonnoirs : aujourd'hui, peu d'options sur une longue phase numérique ; avec l'IA, beaucoup plus d'options en moins de temps. La validation physique garde la même durée."></svg></div>
+      <p class="cycnote" lang="fr">Avec l'IA, on explore bien plus d'options dans la phase numérique, en moins de temps. La validation physique, elle, ne rétrécit pas.</p>
+      <p class="cycnote" lang="en">With AI, far more options can be explored in the digital phase, in less time. Physical validation does not shrink.</p>
     </div>
   </div>
 </section>
@@ -201,13 +211,15 @@ footer img{height:40px;width:auto;display:block}
     <div class="qs">
       <div class="q">
         <b>1</b>
-        <h3 lang="fr">Comment accélérer et décaler vers l'amont (« shift left ») l'ensemble du processus, ou du moins les capacités qui font votre avantage concurrentiel, en tirant le meilleur parti des nouvelles technologies, sans compromettre la qualité du produit ni les contraintes réglementaires ?</h3>
-        <h3 lang="en">How do we accelerate and "shift left" the whole process, or at least the capabilities that are your competitive advantage, best leveraging the new technology without compromising product quality or regulatory constraints?</h3>
+        <h3 lang="fr">Comment accélérer vos capacités clés, en tirant le meilleur parti des nouvelles technologies, sans compromettre la qualité du produit ni les contraintes réglementaires ?</h3>
+        <h3 lang="en">How do we accelerate your key capabilities, best leveraging the new technology without compromising product quality or regulatory constraints?</h3>
       </div>
       <div class="q">
         <b>2</b>
         <h3 lang="fr">Où les personnes ont-elles leur place, et où s'épanouissent-elles, au milieu de nouvelles chaînes d'outils fondées sur des logiciels explicables (modèles du monde) ou non (IA) ?</h3>
         <h3 lang="en">Where do people belong and thrive in the middle of new toolchains and harnesses, built on software that can be explainable (world models) or not (AI)?</h3>
+        <p class="judge" lang="fr">Ma conviction : leur mission, c'est <b>le jugement</b>. Décider à quoi se fier, quoi tester, sur quoi s'engager.</p>
+        <p class="judge" lang="en">My conviction: their mission is <b>judgment</b>. Deciding what to trust, what to test and what to commit to.</p>
       </div>
     </div>
   </div>
@@ -222,7 +234,7 @@ footer img{height:40px;width:auto;display:block}
         <small lang="fr">Par défaut</small><small lang="en">By default</small>
         <p lang="fr">Laisser les versions successives de l'IA déplacer peu à peu les rôles des personnes, c'est perdre :</p>
         <p lang="en">Letting new versions of AI progressively displace people's roles will make you lose:</p>
-        <div class="lost"><span lang="fr">le contrôle</span><span lang="en">control</span><span lang="fr">l'autonomie</span><span lang="en">autonomy</span><span lang="fr">l'explicabilité</span><span lang="en">explainability</span><span lang="fr">la souveraineté</span><span lang="en">sovereignty</span></div>
+        <div class="lost"><span lang="fr">le contrôle</span><span lang="en">control</span><span lang="fr">l'autonomie</span><span lang="en">autonomy</span><span lang="fr">l'explicabilité</span><span lang="en">explainability</span><span lang="fr">la souveraineté</span><span lang="en">sovereignty</span><span class="ppl" lang="fr">et vos équipes</span><span class="ppl" lang="en">and your people</span></div>
       </div>
       <div class="des">
         <small lang="fr">Par choix</small><small lang="en">By choice</small>
@@ -309,49 +321,142 @@ footer img{height:40px;width:auto;display:block}
 {
   const root = document.documentElement;
   const T = {
-    fr: {flow:'Votre feuille de route technologique et vos outils', gate:'Là où les personnes vérifient et apprennent', human:'Les personnes, au cœur', okMail:'Adresse copiée.', okLink:'Lien copié : il ne reste qu\'à le transmettre.', fail:'Copie impossible ici : '},
-    en: {flow:'Your tech roadmap and your harness', gate:'Where people check and learn', human:'People at the core', okMail:'Address copied.', okLink:'Link copied: just pass it on.', fail:'Copy not available here: '}
+    fr: {flow:'Votre feuille de route technologique et vos outils', gate:'Là où les personnes vérifient et apprennent', human:'Les personnes, au cœur', today:'Aujourd\'hui', todaySub:'Quelques options, une longue phase numérique', ai:'Avec l\'IA', aiSub:'Bien plus d\'options, en moins de temps', dig:'Numérique : conception, simulation', digS:'Numérique', phy:'Validation physique', saved:'Gagné', okMail:'Adresse copiée.', okLink:'Lien copié : il ne reste qu\'à le transmettre.', fail:'Copie impossible ici : '},
+    en: {flow:'Your tech roadmap and your harness', gate:'Where people check and learn', human:'People at the core', today:'Today', todaySub:'A few options, a long digital phase', ai:'With AI', aiSub:'Many more options, in less time', dig:'Digital: design, simulation', digS:'Digital', phy:'Physical validation', saved:'Saved', okMail:'Address copied.', okLink:'Link copied: just pass it on.', fail:'Copy not available here: '}
   };
   let lang = 'fr';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lerp = (a, k) => { const i = Math.max(0, Math.min(a.length - 2, Math.floor(k))); return a[i] + (a[i + 1] - a[i]) * Math.max(0, Math.min(1, k - i)); };
+
+  /* Flow: the system changes after every gate (spread, order, rhythm), streams appear and fade out, and the whole breathes slowly */
   const s = document.getElementById('flow');
-  const draw = () => {
+  let F = null;
+  const buildFlow = () => {
     const W = s.clientWidth, H = s.clientHeight, narrow = W < 560;
-    const cy = H * 0.52, spread = H * 0.36;
-    const gates = narrow ? [0.3, 0.72] : [0.26, 0.52, 0.78];
-    const gw = Math.max(26, W * 0.045), pinch = 0.16;
-    let seed = 7;
+    if (!W) return;
+    const cy = H * 0.5, spread = H * 0.33, gw0 = Math.max(24, W * 0.04);
+    const gates = (narrow
+      ? [[0.3, 0.2, 1, 1, 2], [0.73, 0.13, 1.3, 2, 1]]
+      : [[0.2, 0.22, 1, 1, 2], [0.47, 0.12, 1.4, 2, 1], [0.79, 0.18, 0.85, 1, 2]]
+    ).map(([p, pinch, wf, up, dn]) => ({x: p * W, pinch, w: gw0 * wf, up, dn}));
+    const m = gates.length + 1;
+    const spS = [1, 0.72, 1.18, 0.9].slice(0, m), ampS = [4, 11, 5, 13].slice(0, m), frS = [60, 95, 42, 78].slice(0, m);
+    let seed = 11;
     const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const n = narrow ? 18 : 30;
-    const f = x => gates.reduce((a, g) => a * (1 - (1 - pinch) * Math.exp(-(((x - g * W) / gw) ** 2))), 1);
-    let o = '';
+    const n = narrow ? 20 : 34;
+    const streams = [];
     for (let i = 0; i < n; i++) {
-      const off = (i / (n - 1)) * 2 - 1 + (rnd() - 0.5) * 0.06;
-      const ph = rnd() * 6.28, amp = 3 + rnd() * 6;
-      let d = '';
-      for (let k = 0; k <= 90; k++) {
-        const x = W * k / 90;
-        const y = cy + off * spread * f(x) + Math.sin(x / 70 + ph) * amp * f(x);
-        d += (k ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
-      }
-      const bright = rnd() < 0.38;
-      o += `<path d="${d}" fill="none" stroke="#9aa3b8" stroke-opacity="${(0.18 + Math.abs(off) * 0.2).toFixed(2)}" stroke-width="1.4"/>`;
-      if (bright) o += `<path class="run" d="${d}" fill="none" stroke="#E5AB1A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="70 810" stroke-dashoffset="${(rnd() * 880).toFixed(0)}" style="--d:${(2.4 + rnd() * 3).toFixed(2)}s"/>`;
+      const base = (i / (n - 1)) * 2 - 1;
+      const offs = Array.from({length: m}, (_, k) => k ? Math.max(-1.08, Math.min(1.08, base + (rnd() - 0.5) * 0.8)) : base);
+      let xs = 0, xe = W;
+      const r1 = rnd(), r2 = rnd();
+      if (r1 < 0.28) xs = gates[Math.floor(rnd() * gates.length)].x;
+      if (r2 < 0.16) { const after = gates.filter(g => g.x > xs + W * 0.15); if (after.length) xe = after[Math.floor(rnd() * after.length)].x; }
+      streams.push({offs, xs, xe, ph: rnd() * 6.28, sp: 0.35 + rnd() * 0.7, op: (0.16 + Math.abs(base) * 0.2).toFixed(2), bright: rnd() < 0.38, dash: (rnd() * 880).toFixed(0), dur: (2.4 + rnd() * 3).toFixed(2), born: xs > 0});
     }
+    let o = '';
+    streams.forEach(st => {
+      o += `<path class="st" fill="none" stroke="#9aa3b8" stroke-opacity="${st.op}" stroke-width="1.4"/>`;
+      if (st.bright) o += `<path class="run st2" fill="none" stroke="${st.born ? '#f3c34a' : '#E5AB1A'}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="70 810" stroke-dashoffset="${st.dash}" style="--d:${st.dur}s"/>`;
+    });
     const person = (x, y, sc) => `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${sc})"><circle cx="0" cy="-17" r="6.5" fill="#e0457f"/><path d="M-10 4c0-9 4-13 10-13s10 4 10 13z" fill="#e0457f"/></g>`;
+    const sc = narrow ? 0.8 : 1;
     gates.forEach(g => {
-      const x = g * W, h = spread * pinch + 16;
-      o += `<ellipse cx="${x}" cy="${cy}" rx="${narrow ? 9 : 12}" ry="${h}" fill="none" stroke="#e0457f" stroke-width="2.6"/>`;
-      o += person(x, cy - h - 10, narrow ? 0.8 : 1);
-      o += person(x, cy + h + 30, narrow ? 0.8 : 1);
+      const h = spread * g.pinch + 18;
+      o += `<ellipse cx="${g.x}" cy="${cy}" rx="${narrow ? 9 : 12}" ry="${h}" fill="none" stroke="#e0457f" stroke-width="2.6"/>`;
+      for (let k = 0; k < g.up; k++) o += person(g.x + (k - (g.up - 1) / 2) * 24 * sc, cy - h - 10, sc);
+      for (let k = 0; k < g.dn; k++) o += person(g.x + (k - (g.dn - 1) / 2) * 24 * sc, cy + h + 30, sc);
     });
     const t = T[lang];
-    o += `<text x="2" y="${(cy - spread - 14).toFixed(0)}" fill="#f0c85a">${t.flow}</text>`;
-    const gm = gates[Math.floor(gates.length / 2)] * W;
-    if (!narrow) o += `<text x="${gm + 22}" y="${(cy - spread * pinch - 34).toFixed(0)}" fill="#f7a8c8">${t.gate}</text>`;
-    o += `<text x="${gm}" y="${(cy + spread * pinch + 72).toFixed(0)}" text-anchor="middle" fill="#f27aa9">${t.human}</text>`;
+    o += `<text x="2" y="${(cy - spread * 1.18 - 14).toFixed(0)}" fill="#f0c85a">${t.flow}</text>`;
+    const gm = gates[Math.floor(gates.length / 2)];
+    if (!narrow) o += gm.x + 30 + t.gate.length * 7.6 > W ? `<text x="${gm.x - 30}" text-anchor="end" y="${(cy - spread * gm.pinch - 40).toFixed(0)}" fill="#f7a8c8">${t.gate}</text>` : `<text x="${gm.x + 30}" y="${(cy - spread * gm.pinch - 40).toFixed(0)}" fill="#f7a8c8">${t.gate}</text>`;
+    o += `<text x="${gm.x}" y="${(cy + spread * gm.pinch + 76).toFixed(0)}" text-anchor="middle" fill="#f27aa9">${t.human}</text>`;
     s.innerHTML = o;
+    const grey = s.querySelectorAll('.st'), gold = s.querySelectorAll('.st2');
+    let gi = 0;
+    streams.forEach((st, i) => { st.el = grey[i]; st.gel = st.bright ? gold[gi++] : null; });
+    F = {W, H, cy, spread, gates, streams, spS, ampS, frS};
   };
-  new ResizeObserver(draw).observe(s);
+  const frameFlow = t => {
+    if (!F) return;
+    const {W, H, cy, spread, gates, streams, spS, ampS, frS} = F;
+    const f = x => gates.reduce((a, g) => a * (1 - (1 - g.pinch) * Math.exp(-(((x - g.x) / g.w) ** 2))), 1);
+    const kc = x => gates.reduce((a, g) => a + 1 / (1 + Math.exp(-(x - g.x) / (g.w * 0.7))), 0);
+    streams.forEach(st => {
+      const N = Math.max(14, Math.round(90 * (st.xe - st.xs) / W));
+      let d = '';
+      for (let q = 0; q <= N; q++) {
+        const x = st.xs + (st.xe - st.xs) * q / N, k = kc(x), fx = f(x);
+        const off = lerp(st.offs, k) + 0.08 * Math.sin(t * 0.33 + st.ph);
+        const drift = H * 0.04 * Math.sin(x / W * 4.2 + t * 0.2) * fx;
+        const y = cy + drift + off * spread * lerp(spS, k) * fx + Math.sin(x / lerp(frS, k) + st.ph + t * st.sp) * lerp(ampS, k) * fx;
+        d += (q ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
+      }
+      st.el.setAttribute('d', d);
+      if (st.gel) st.gel.setAttribute('d', d);
+    });
+  };
+
+  /* Cycle: two SBCE funnels; with AI, many more options, a shorter digital phase, the same physical validation */
+  const cyc = document.getElementById('cycle');
+  const drawCycle = () => {
+    const W = cyc.clientWidth, H = cyc.clientHeight, narrow = W < 560;
+    if (!W) return;
+    const t = T[lang], pw = W * (narrow ? 0.28 : 0.24), rh = H / 2;
+    const rows = [
+      {y: 0, label: t.today, sub: t.todaySub, dw: W * (narrow ? 0.64 : 0.66), n: 4, seed: 5},
+      {y: rh, label: t.ai, sub: t.aiSub, dw: W * (narrow ? 0.3 : 0.28), n: narrow ? 11 : 16, seed: 13, saved: true}
+    ];
+    const end0 = rows[0].dw + pw;
+    let o = `<defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="9" fill="rgba(255,255,255,.1)"/></pattern></defs>`;
+    o += `<line x1="0" x2="${W}" y1="${rh}" y2="${rh}" stroke="var(--line)" stroke-dasharray="4 4"/>`;
+    rows.forEach((r, ri) => {
+      let seed = r.seed;
+      const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const bot = r.y + rh - 36, ym = (r.y + (ri ? 60 : 44) + bot) / 2, fh = (bot - r.y - (ri ? 60 : 44)) * (ri ? 1 : 0.5), top = ym - fh / 2, fb = ym + fh / 2;
+      o += `<text x="0" y="${r.y + (ri ? 34 : 18)}" fill="var(--ink)">${r.label}<tspan fill="var(--mute)" font-weight="400">${narrow ? '' : ' · ' + r.sub}</tspan></text>`;
+      if (narrow) o += `<text x="0" y="${r.y + (ri ? 52 : 36)}" fill="var(--mute)" font-weight="400" font-size="13">${r.sub}</text>`;
+      o += `<path d="M0,${top} L${r.dw},${ym - 8} L${r.dw},${ym + 8} L0,${fb} Z" fill="var(--gold)" fill-opacity=".13" stroke="var(--gold)" stroke-opacity=".55" stroke-width="1.5"/>`;
+      const keep = Math.floor(r.n / 2);
+      for (let j = 0; j < r.n; j++) {
+        const ys = top + 5 + (fh - 10) * (r.n > 1 ? j / (r.n - 1) : 0.5);
+        const e = j === keep ? 1 : 0.22 + 0.72 * rnd();
+        const ph = rnd() * 6;
+        let d = '', lx = 0, ly = 0;
+        for (let q = 0; q <= 30; q++) {
+          const x = r.dw * e * q / 30, u = x / r.dw;
+          const y = ym + (ys - ym) * Math.pow(1 - u, 1.25) + Math.sin(x / 22 + ph) * 2.2 * (1 - u);
+          d += (q ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
+          lx = x; ly = y;
+        }
+        if (j === keep) o += `<path d="${d} L${r.dw + pw},${ym}" fill="none" stroke="var(--coink)" stroke-width="3"/>`;
+        else o += `<path d="${d}" fill="none" stroke="var(--gold)" stroke-width="1.8"/><circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3" fill="var(--bg)" stroke="var(--gold)" stroke-width="1.6"/>`;
+      }
+      o += `<rect x="${r.dw}" y="${ym - 18}" width="${pw}" height="36" rx="4" fill="#1F2736" stroke="var(--coink)" stroke-opacity=".35"/><rect x="${r.dw}" y="${ym - 18}" width="${pw}" height="36" rx="4" fill="url(#hatch)"/>`;
+      o += `<line x1="${r.dw}" x2="${r.dw + pw}" y1="${ym}" y2="${ym}" stroke="#fff" stroke-width="2.4"/><circle cx="${r.dw + pw}" cy="${ym}" r="5" fill="var(--warm)"/>`;
+      if (!ri) {
+        o += `<text x="0" y="${bot + 24}" fill="var(--gold)">${narrow ? t.digS : t.dig}</text>`;
+        o += `<text x="${r.dw + pw}" y="${bot + 24}" text-anchor="end" fill="var(--coink)">${t.phy}</text>`;
+      }
+      if (r.saved) {
+        const x0 = r.dw + pw + 8;
+        o += `<rect x="${x0}" y="${ym - 18}" width="${end0 - x0}" height="36" rx="4" fill="none" stroke="var(--warm)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+        o += `<text x="${(x0 + end0) / 2}" y="${ym + 5}" text-anchor="middle" fill="var(--warm)">${t.saved}</text>`;
+      }
+    });
+    cyc.innerHTML = o;
+  };
+
+  let now = 0;
+  const ro = new ResizeObserver(() => { buildFlow(); frameFlow(now); drawCycle(); });
+  ro.observe(s);
+  ro.observe(cyc);
+  if (!reduce) {
+    let last = 0;
+    const loop = ts => { if (ts - last > 40 && !document.hidden) { now = ts / 1000; frameFlow(now); last = ts; } requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
 
   const setLang = l => {
     lang = l;
@@ -360,7 +465,7 @@ footer img{height:40px;width:auto;display:block}
     document.getElementById('b-fr').setAttribute('aria-pressed', l === 'fr');
     document.getElementById('b-en').setAttribute('aria-pressed', l === 'en');
     try { localStorage.setItem('dp-lang', l); } catch (e) {}
-    draw();
+    buildFlow(); frameFlow(now); drawCycle();
   };
   document.getElementById('b-fr').addEventListener('click', () => { setLang('fr'); history.replaceState(null, '', '#fr'); });
   document.getElementById('b-en').addEventListener('click', () => { setLang('en'); history.replaceState(null, '', '#en'); });
@@ -378,5 +483,6 @@ footer img{height:40px;width:auto;display:block}
   document.getElementById('copyLink').addEventListener('click', () => copy('https://www.digital-positive.com', 'okLink'));
 }
 </script>
+
 </body>
 </html>
